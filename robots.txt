@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /includes/
+Disallow: /user/includes/
+Disallow: /database/
+Disallow: /uploads/
+Disallow: /runtime/
+Disallow: /assets/ocr13/
+
+Sitemap: https://suu.ct.ws/sitemap.xml

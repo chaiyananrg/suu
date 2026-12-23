@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);define('SUU_PUBLIC',true);require dirname(__DIR__).'/includes/public-layout.php';public_head('about');
+public_intro('เกี่ยวกับ suu','Student Unlock to University — พื้นที่สำหรับจัดเก็บความสำเร็จและเตรียมตัวสู่การศึกษาต่อ');
+?>
+<div class="wrap article-body">
+<div class="article-grid"><section class="content-card"><h2>แนวคิดของ suu</h2><p>เกียรติบัตรและผลงานของนักเรียนมักกระจายอยู่ในหลายไฟล์ หลายอุปกรณ์ และอาจค้นหายากเมื่อถึงเวลาจัดทำแฟ้มสะสมผลงาน suu จึงพัฒนาขึ้นเพื่อรวบรวมข้อมูลผลงานไว้ในคลังส่วนตัว จัดระเบียบ และช่วยเลือกสิ่งที่เกี่ยวข้องกับเป้าหมายของผู้ใช้เอง</p><p>ชื่อเต็ม Student Unlock to University สื่อถึงการใช้ความสำเร็จและประสบการณ์ที่ผ่านมาเป็นข้อมูลสำหรับเตรียมตัวศึกษาต่อ ไม่ได้หมายถึงระบบรับสมัครมหาวิทยาลัยหรือการรับประกันผลการคัดเลือก</p><h2>สิ่งที่ระบบเชื่อมโยงกัน</h2><ul><li><a href="/portfolio/">คลังเกียรติบัตร</a> สำหรับเพิ่ม ค้นหา และคัดเลือกผลงาน</li><li><a href="/mali-ai/">Mali AI</a> สำหรับช่วยอ่านและจัดข้อมูลจากภาพเกียรติบัตร</li><li><a href="/museum-guide/">suu Museum</a> สำหรับสำรวจผลงานในพื้นที่สามมิติ</li></ul><h2>การพัฒนาต่อเนื่อง</h2><p>เว็บไซต์ออกแบบให้ขยายฟีเจอร์และเนื้อหาได้ในอนาคต โดยคงความสำคัญของความสะดวกในการใช้งาน การตรวจสอบข้อมูล และการดูแลบัญชีผู้ใช้</p></section><aside class="content-card profile-card"><div class="profile-mark"><img src="/assets/suu-logo.svg" alt="suu" width="124" height="62"></div><h2>ผู้สร้างและผู้พัฒนา</h2><p class="profile-name"><?=pe(SUU_PUBLIC_DEVELOPER)?></p><p class="muted">ผู้พัฒนาโครงการ suu</p><a class="button outline" href="/contact/">ติดต่อผู้พัฒนา ↗</a></aside></div>
+</div>
+<?php public_cta();public_foot();?>

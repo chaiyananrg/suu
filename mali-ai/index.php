@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);define('SUU_PUBLIC',true);require dirname(__DIR__).'/includes/public-layout.php';public_head('mali');
+public_intro('Mali AI','ผู้ช่วยอ่านข้อความจากภาพเกียรติบัตรภาษาไทยและภาษาอังกฤษ เพื่อให้จัดข้อมูลผลงานได้สะดวกขึ้น');
+?><div class="wrap" style="padding-top:24px"><img src="/assets/suu/mali.svg" alt="Mali AI" style="width:140px;max-width:45%;height:auto"></div>
+<div class="wrap article-body">
+<div class="feature-story content-card"><div class="story-visual visual-ai" aria-hidden="true"><div class="scan-card"><i></i><b></b><b></b><b></b><span class="scan-line"></span></div><span class="ai-bubble">✳</span></div><div><h2>จากภาพสู่ข้อมูลผลงาน</h2><p>Mali AI ใช้การอ่านภาพด้วย OCR และระบบช่วยวิเคราะห์ข้อความ เพื่อนำข้อมูลจากเกียรติบัตรมาช่วยกรอกชื่อผลงานและรายละเอียดที่เกี่ยวข้อง</p><a href="/user/ai" class="button primary">เปิด Mali AI ↗</a></div></div>
+<div class="content-card"><h2>วิธีใช้งาน Mali AI</h2><ol class="readable-list"><li>เข้าสู่บัญชี suu และเปิดหน้า Mali AI</li><li>เลือกภาพเกียรติบัตรที่มีข้อความชัดเจน</li><li>ให้ระบบอ่านภาพหรือช่วยสรุปข้อมูลตามเครื่องมือที่เลือก</li><li>ตรวจความถูกต้องของชื่อ วันเดือนปี หน่วยงาน และรายละเอียดก่อนบันทึก</li></ol><h2>ข้อจำกัดของ OCR และ AI</h2><p>ตัวอักษรขนาดเล็ก ภาพเบลอ วรรณยุกต์ไทย ตัวอักษรตกแต่ง และภาพบิดเบี้ยว อาจทำให้ผลการอ่านคลาดเคลื่อน AI อาจตีความหรือแนะนำข้อมูลผิดได้ ให้ยึดข้อความในเอกสารจริงเป็นหลัก</p><h2>ความเป็นส่วนตัวเมื่อใช้ AI</h2><p>การใช้เครื่องมือ AI ที่เรียกบริการออนไลน์อาจส่งภาพ ข้อความ หรือคำถามที่จำเป็นไปยังผู้ให้บริการประมวลผลภายนอก กรุณาอ่าน <a href="/privacy/">นโยบายความเป็นส่วนตัว</a> ก่อนส่งข้อมูล และไม่ส่งข้อมูลอ่อนไหวที่ไม่จำเป็น หากไม่ต้องการใช้ AI สามารถบันทึกผลงานด้วยตนเองผ่าน <a href="/portfolio/">คลังเกียรติบัตร</a></p></div>
+</div>
+<?php public_cta();public_foot();?>

@@ -1,0 +1,73 @@
+Options -MultiViews -Indexes
+ServerSignature Off
+DirectoryIndex index.php
+RewriteEngine On
+RewriteBase /
+ErrorDocument 404 /404.php
+
+# บล็อกการเข้าถึงโฟลเดอร์ config/ และไฟล์สำคัญโดยตรง
+RewriteRule ^(?:config|database|uploads|includes|user/includes)(/|$) - [F,L,NC]
+RewriteRule ^(?:README-TH|README-PUBLIC-SEO|README-UPGRADE)\.txt$ - [F,L,NC]
+RewriteRule ^admin/(?:header|bootstrap)(?:\.php)?/?$ - [F,L,NC]
+RewriteRule ^(\.env|\.git|\.htaccess|\.htpasswd|schema\.sql|composer\.(json|lock)|package(-lock)?\.json) - [F,L,NC]
+
+# บล็อกไฟล์สำรอง ไฟล์ log และไฟล์ตั้งค่าที่อาจหลงเหลืออยู่
+<FilesMatch "\.(sql|env|ini|log|bak|swp|old|dist|sh|py|php~)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security Headers พื้นฐาน
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Canonical URLs (only browser-originated requests, not internal rewrites).
+# 307 preserves the request method/body when accessing an old URL directly.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} "\s/+index\.php(?:[?\s])" [NC]
+RewriteRule ^index\.php$ / [R=301,L,NE]
+RewriteCond %{THE_REQUEST} "\s/+index\.php(?:[?\s])" [NC]
+RewriteRule ^index\.php$ / [R=307,L,NE]
+RewriteCond %{THE_REQUEST} "\s/+(?:user|admin)/index(?:\.php)?/?(?:[?\s])" [NC]
+RewriteRule ^(user|admin)/index(?:\.php)?/?$ /$1/ [R=307,L,NE]
+RewriteCond %{THE_REQUEST} "\s/+login\.php(?:[?\s])" [NC]
+RewriteRule ^login\.php$ /login [R=307,L,NE]
+RewriteRule ^(ai|museum)(?:\.php)?/?$ /user/$1 [R=307,L,NE]
+
+RewriteCond %{THE_REQUEST} "\s/+user/(?:login|ai|museum|recovery|certificate|session)\.php(?:[?\s])" [NC]
+RewriteRule ^user/(login|ai|museum|recovery|certificate|session)\.php$ /user/$1 [R=307,L,NE]
+RewriteCond %{THE_REQUEST} "\s/+admin/(?:login|logout|users|user|transfers|transfer|certificate|security|audit|announcements|image-migration)\.php(?:[?\s])" [NC]
+RewriteRule ^admin/(login|logout|users|user|transfers|transfer|certificate|security|audit|announcements|image-migration)\.php$ /admin/$1 [R=307,L,NE]
+
+# Normalize trailing slashes only on named routes, not directory dashboards.
+RewriteRule ^user/(login|ai|museum|recovery|certificate|session)/$ /user/$1 [R=307,L,NE]
+RewriteRule ^admin/(login|logout|users|user|transfers|transfer|certificate|security|audit|announcements|image-migration)/$ /admin/$1 [R=307,L,NE]
+RewriteRule ^login/$ /login [R=307,L,NE]
+
+# Public website: canonical directory URLs without PHP suffix.
+RewriteCond %{THE_REQUEST} "\s/+(?:about|portfolio|mali-ai|museum-guide|guide|faq|security|privacy|terms|cookies|contact)/index\.php(?:[?\s])" [NC]
+RewriteRule ^(about|portfolio|mali-ai|museum-guide|guide|faq|security|privacy|terms|cookies|contact)/index\.php$ /$1/ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} "\s/+sitemap\.php(?:[?\s])" [NC]
+RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L,NE]
+RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+
+# Internal routing. Keep query string, method and POST body for OAuth/API.
+RewriteRule ^login$ user/login.php [L,QSA]
+RewriteRule ^user/(login|ai|museum|recovery|certificate|session)$ user/$1.php [L,QSA]
+RewriteRule ^admin/(login|logout|users|user|transfers|transfer|certificate|security|audit|announcements|image-migration)$ admin/$1.php [L,QSA]
+
+RewriteRule ^announcement-image$ announcement-image.php [L,QSA]
+
+RewriteRule ^en/(about|portfolio|mali-ai|museum-guide|guide|faq|security|contact)/$ en/index.php?page=$1 [L]
+
+RewriteRule ^announcements-feed$ announcements-feed.php [L,QSA]
+RewriteRule ^en/(about|portfolio|mali-ai|museum-guide|guide|faq|security|contact)$ /en/$1/ [R=301,L,NE]

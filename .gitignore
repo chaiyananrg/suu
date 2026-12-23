@@ -1,0 +1,26 @@
+# Secrets / server-local configuration
+.env
+.env.*
+!.env.example
+config/nvidia-key.php
+config/*.local.php
+config/.*.json
+config/*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+google*.html
+# Private user files, announcements and generated uploads
+uploads/*
+!uploads/.htaccess
+!uploads/index.php
+# Dependencies/build artifacts
+node_modules/
+dist/
+build/
+out/
+coverage/
+.DS_Store
+Thumbs.db
